@@ -1,11 +1,10 @@
-"use client";
+import { headers } from "next/headers";
 
-export default function Home() {
-  // Header injected by middleware
-  const slug =
-    typeof window !== "undefined"
-      ? document?.location?.hostname.split(".")[0]
-      : "server";
+export default async function Home() {
+  const hdrs = await headers();
+  const host = hdrs.get("host") ?? "";
+  const headerSlug = hdrs.get("x-tenant-slug");
+  const slug = headerSlug ?? host.split(":")[0].split(".")[0] ?? "unknown";
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
